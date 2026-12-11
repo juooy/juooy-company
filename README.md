@@ -1,11 +1,12 @@
 # 업무 도구 모음
 
-회사 업무를 돕는 도구를 모으는 리포다. 지금은 생성형 AI 업무 자동화 흐름 7가지를 GitHub Copilot(VS Code)에서 쓰는 Agent Skills와 프롬프트 파일로 담고 있다.
+회사 업무를 돕는 도구를 모으는 리포다. 지금은 생성형 AI 업무 자동화 흐름과 기획자용 도구를 GitHub Copilot(VS Code)에서 쓰는 Agent Skills와 프롬프트 파일로 담고 있다.
 
 | 폴더 | 내용 |
 |---|---|
 | `skills/` | Agent Skills (`work-*`). 도구가 필요한 skill은 `scripts/`에 함께 둔다 |
 | `prompts/` | 같은 지침의 VS Code 프롬프트 파일 (Agent Skills를 못 쓸 때) |
+| `guides/` | 사용 안내 문서 — 기획자용: `guides/planner-guide.md` |
 
 새 도구는 종류별 폴더로 추가하고 이 표와 `install.mjs`에 함께 반영한다.
 
@@ -20,6 +21,8 @@
 | `work-web-to-doc` | 웹 페이지 → 마크다운 → 양식 문서(→ Word) |
 | `work-slides` | 논리 구조 → 슬라이드(Marp → PowerPoint) |
 | `work-weekly-report` | 회의 메모 → 주간 보고서 |
+| `work-prototype` | 화면설계서 → 화면 명세 표 → HTML/CSS/JS 클릭 시안 |
+| `work-vue-inspect` | Vue 운영 페이지에서 고른 요소 → 구조·이상한 점·이유(추정)·개선안 |
 
 ## 설치
 
