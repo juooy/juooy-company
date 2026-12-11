@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 export function installTargets({ platform, home, appData }) {
   const p = platform === 'win32' ? path.win32 : path.posix;
@@ -17,7 +18,22 @@ export function installTargets({ platform, home, appData }) {
   return { skills, prompts: p.join(home, '.config', 'Code', 'User', 'prompts') };
 }
 
-export function install({ repoRoot, targets, only }) {
+// skill 안의 도구(package-lock.json이 있는 폴더)는 의존성을 설치한다.
+function npmCi(cwd) {
+  const r = spawnSync('npm', ['ci', '--omit=dev', '--no-audit', '--no-fund'], { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  return r.status === 0;
+}
+
+function lockDirs(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === 'node_modules') return [];
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return lockDirs(p);
+    return e.name === 'package-lock.json' ? [dir] : [];
+  });
+}
+
+export function install({ repoRoot, targets, only, run = npmCi }) {
   const done = [];
   if (only !== 'prompts') {
     const src = path.join(repoRoot, 'skills');
@@ -26,6 +42,9 @@ export function install({ repoRoot, targets, only }) {
       fs.rmSync(dst, { recursive: true, force: true });
       fs.cpSync(path.join(src, name), dst, { recursive: true });
       done.push(dst);
+      for (const d of lockDirs(dst)) {
+        if (!run(d)) console.error(`경고: 의존성 설치 실패 — ${d} 에서 npm ci 를 직접 실행한다.`);
+      }
     }
   }
   if (only !== 'skills') {

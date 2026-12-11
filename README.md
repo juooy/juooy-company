@@ -4,7 +4,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `skills/` | Agent Skills (`work-*`) |
+| `skills/` | Agent Skills (`work-*`). 도구가 필요한 skill은 `scripts/`에 함께 둔다 |
 | `prompts/` | 같은 지침의 VS Code 프롬프트 파일 (Agent Skills를 못 쓸 때) |
 
 새 도구는 종류별 폴더로 추가하고 이 표와 `install.mjs`에 함께 반영한다.
@@ -57,6 +57,12 @@ Copilot Chat을 agent 모드로 두고 `/work-weekly-report` 처럼 이름 뒤�
 - `/` 메뉴에 프롬프트 파일이 안 보이면 설치 폴더가 VS Code 프로필 폴더와 다른 것이다. 명령 팔레트의 "Chat: New Prompt File"로 사용자 프롬프트를 하나 만들어 위치를 확인하고, 그 폴더에 `prompts/` 안의 파일을 복사한다.
 
 Word·PowerPoint 변환에는 각각 Pandoc(https://pandoc.org/installing.html), Marp CLI(`npx @marp-team/marp-cli`)가 쓰인다.
+
+`work-web-to-doc`은 skill 안의 `scripts/web2md.mjs`(Node.js, Readability + Turndown)로 웹 페이지 본문을 이 컴퓨터에서 마크다운으로 바꾼다. 페이지를 외부 변환 서비스로 보내지 않는다. `install.mjs`가 그 폴더에서 `npm ci`를 실행한다(npm 레지스트리 접속 필요). 직접 쓸 때:
+
+```
+node <skills 폴더>/work-web-to-doc/scripts/web2md.mjs <URL 또는 저장한 파일.html> -o page.md
+```
 
 ## 규칙
 

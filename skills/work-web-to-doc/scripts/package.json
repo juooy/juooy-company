@@ -1,0 +1,12 @@
+{
+  "name": "web2md",
+  "private": true,
+  "type": "module",
+  "description": "Fetch a web page or read a saved HTML file and convert its main content to Markdown, locally.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "jsdom": "26.1.0",
+    "turndown": "7.2.5"
+  }
+}
