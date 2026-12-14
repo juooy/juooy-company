@@ -1,11 +1,11 @@
 ---
-description: "운영 중인 Vue 웹사이트에서 Chrome DevTools로 고른 요소의 정보 묶음을 받아, 구조·이상한 점·그렇게 만든 이유(추정)·개선안을 기획자 눈높이로 분석한다."
+description: "운영 중인 Vue 웹사이트에서 Chrome DevTools로 고른 요소의 정보 묶음을 받아, 구조·이상한 점·그렇게 만든 이유(추정)·개선안을 기획자 눈높이로 분석한다. 운영 페이지의 특정 부분을 분석해 달라고 하거나 work-vue-inspect 정보 묶음(JSON)을 붙일 때 쓴다."
 agent: agent
 ---
 
 # Vue 페이지 요소 분석
 
-`/work-vue-inspect` 뒤에 정보 묶음(JSON, `"tool": "work-vue-inspect snippet v1"`)이 붙어 오면 이 지침대로 분석한다.
+`/work-vue-inspect`(으)로 부르거나 이 작업을 요청받으면 이 지침대로 분석한다. 함께 오는 자료: 정보 묶음(JSON, `"tool": "work-vue-inspect snippet v1"`).
 소스 코드는 볼 수 없다. 배포된 화면에서 뽑은 정보만으로 분석한다.
 
 ## 정보 묶음이 없을 때
@@ -15,6 +15,7 @@ agent: agent
 1. 분석할 페이지를 Chrome에서 연다. F12로 개발자 도구를 연다.
 2. 처음 한 번: Sources 탭 > Snippets > New snippet. 이 skill 폴더의 `snippets/inspect-element.js` 내용을 붙여 넣고 저장한다.
    (skill 폴더는 쓰는 도구의 skills 폴더 안 `work-vue-inspect`다. 예: 사용자 홈 아래 `.copilot/skills` 또는 `.claude/skills`)
+   skill 폴더의 파일을 읽을 수 있으면 `snippets/inspect-element.js` 내용을 그대로 코드 블록으로 보여 줘서 복사하게 한다(채팅 환경에서는 사용자가 skill 폴더를 직접 열기 어렵다). 한 글자도 바꾸지 않는다.
    붙여넣기가 막히면 콘솔에 `allow pasting`을 입력한 뒤 다시 붙여 넣는다.
 3. Ctrl+Shift+C(Mac: Cmd+Shift+C)를 누르고 화면에서 확인하고 싶은 부분을 클릭한다.
 4. Snippets에서 저장한 스니펫을 고르고 Ctrl+Enter(Mac: Cmd+Enter)로 실행한다. 콘솔에 "클립보드에 복사했습니다"가 나온다.
